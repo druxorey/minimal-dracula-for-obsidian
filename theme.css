@@ -255,25 +255,25 @@ body.theme-dark {
 	/* Callouts styling */
 	.callout {
 		border-radius: var(--drx-border-radius-inner) !important;
-		border: 1px solid color-mix(in srgb, rgb(var(--callout-color)), white 20%) !important;
-		background-color: rgba(var(--callout-color), 0.1) !important;
-		--bold-color: color-mix(in srgb, rgb(var(--callout-color)), white 35%) !important;
+		border: 1px solid color-mix(in srgb, var(--callout-color), white 20%) !important;
+		background-color: color-mix(in srgb, var(--callout-color) 10%, transparent) !important;
+		--bold-color: color-mix(in srgb, var(--callout-color), white 35%) !important;
 		overflow: hidden;
 		background-clip: padding-box;
 	}
 
 	.callout-title {
 		font-weight: 500;
-		color: color-mix(in srgb, rgb(var(--callout-color)), white 35%) !important;
+		color: color-mix(in srgb, var(--callout-color), white 35%) !important;
 	}
 
 	.callout-icon {
-		color: color-mix(in srgb, rgb(var(--callout-color)), white 35%) !important;
+		color: color-mix(in srgb, var(--callout-color), white 35%) !important;
 	}
 
 	.callout a {
 		font-weight: 500;
-		color: color-mix(in srgb, rgb(var(--callout-color)), white 35%) !important;
+		color: color-mix(in srgb, var(--callout-color), white 35%) !important;
 	}
 
 	.callout[data-callout="todo"] {
