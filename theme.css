@@ -1,7 +1,7 @@
 /* ==
 @name             Minimal Dracula
 @namespace        github.com/druxorey/minimal-dracula-for-obsidian
-@version          1.8.7
+@version          1.8.8
 @description      Are you tired of the same boring colors on Obsidian? Then try this modern color style based on the Dracula theme
 @author           Druxorey
 @license          GNU General Public License v3.0
@@ -46,6 +46,9 @@ body {
 	--heading-spacing: 1.8em;
 	--hr-thickness: 1px;
 	--p-margin-bottom: 0.8rem;
+
+	--code-radius: var(--drx-border-radius-inner);
+	--callout-radius: var(--drx-border-radius-inner);
 
 	--drx-color-callout-comment:  98, 114, 164;
 	--drx-color-callout-red:     255,  85,  85;
@@ -152,7 +155,7 @@ body.theme-dark {
 	--hr-color: var(--drx-color-deactivate);
 	--nav-item-active: var(--drx-color-highlight);
 	--ribbon-background: var(--drx-color-surface);
-	--status-bar-background: var(--drx-color-surface);
+	--status-bar-background: var(--drx-color-base);
 	--table-header-background: var(--drx-color-overlay);
 	--titlebar-background: var(--drx-color-base);
 
@@ -174,11 +177,6 @@ body.theme-dark {
 
 	/* Workspace panels */
 	.workspace-leaf-content {
-		background-color: var(--drx-color-surface);
-	}
-
-	/* Styling for the status bar */
-	.status-bar {
 		background-color: var(--drx-color-surface);
 	}
 
@@ -209,7 +207,6 @@ body.theme-dark {
 
 	/* Adds custom styling for input fields */
 	textarea,
-	input.metadata-input-text,
 	input[type='date'],
 	input[type='datetime-local'],
 	input[type='text'],
@@ -276,7 +273,10 @@ body.theme-dark {
 
 	.callout[data-callout="todo"] {
 		background: var(--drx-color-red-2);
-		a { color: var(--drx-color-text); }
+
+		a {
+			color: var(--drx-color-text);
+		}
 	}
 }
 
@@ -356,7 +356,7 @@ body.theme-light {
 	--hr-color: var(--drx-color-deactivate);
 	--nav-item-active: var(--drx-color-highlight);
 	--ribbon-background: var(--drx-color-surface);
-	--status-bar-background: var(--drx-color-surface);
+	--status-bar-background: var(--drx-color-base);
 	--table-header-background: var(--drx-color-overlay);
 	--titlebar-background: var(--drx-color-base);
 
@@ -373,16 +373,11 @@ body.theme-light {
 
 	/* Vault selection panel */
 	.workspace-sidedock-vault-profile {
-		background-color: var(--drx-color-surface);
+		background-color: var(--drx-color-surface) !important;
 	}
 
 	/* Workspace panels */
 	.workspace-leaf-content {
-		background-color: var(--drx-color-surface);
-	}
-
-	/* Styling for the status bar */
-	.status-bar {
 		background-color: var(--drx-color-surface);
 	}
 
@@ -415,7 +410,6 @@ body.theme-light {
 
 	/* Adds custom styling for input fields */
 	textarea,
-	input.metadata-input-text,
 	input[type='date'],
 	input[type='datetime-local'],
 	input[type='text'],
@@ -484,9 +478,11 @@ body.theme-light {
 	.callout .callout-title,
 	.callout .callout-icon .svg-icon {
 		color: white;
-		a { color: white !important; }
-	}
 
+		a {
+			color: white;
+		}
+	}
 
 	.callout[data-callout="todo"] {
 		background: var(--drx-color-red-2);
@@ -501,14 +497,19 @@ body.theme-light {
 			padding: 1rem 1rem 0rem 1rem;
 		}
 
-		a { color: white; }
+		a {
+			color: white;
+		}
 	}
 
 	.callout[data-callout="important"],
 	.callout[data-callout="example"] {
 		background: var(--drx-color-pink-2);
 		--drx-inline-code-color: var(--drx-color-pink-2);
-		a { color: var(--drx-color-pink-2); }
+
+		.callout-content a {
+			color: var(--drx-color-pink-2);
+		}
 	}
 
 	.callout[data-callout="summary"],
@@ -516,7 +517,10 @@ body.theme-light {
 	.callout[data-callout="tip"] {
 		background: var(--drx-color-blue-2);
 		--drx-inline-code-color: var(--drx-color-blue-2);
-		a { color: var(--drx-color-blue-2); }
+
+		.callout-content a {
+			color: var(--drx-color-blue-2);
+		}
 	}
 
 	.callout[data-callout="bug"],
@@ -524,31 +528,43 @@ body.theme-light {
 	.callout[data-callout="fail"] {
 		background: var(--drx-color-red-2);
 		--drx-inline-code-color: var(--drx-color-red-2);
-		a { color: var(--drx-color-red-2); }
+
+		.callout-content a {
+			color: var(--drx-color-red-2);
+		}
 	}
 
 	.callout[data-callout="quote"] {
 		background: var(--drx-color-purple-2);
 		--drx-inline-code-color: var(--drx-color-purple-2);
-		a { color: var(--drx-color-purple-2); }
+
+		.callout-content a {
+			color: var(--drx-color-purple-2);
+		}
 	}
 
 	.callout[data-callout="success"] {
 		background: var(--drx-color-green-2);
 		--drx-inline-code-color: var(--drx-color-green-2);
-		a { color: var(--drx-color-green-2); }
+
+		.callout-content a {
+			color: var(--drx-color-green-2);
+		}
 	}
 
 	.callout[data-callout="question"],
 	.callout[data-callout="warning"] {
 		background: var(--drx-color-yellow-2);
 		--drx-inline-code-color: var(--drx-color-yellow-2);
-		a { color: var(--drx-color-yellow-2); }
+
+		.callout-content a {
+			color: var(--drx-color-yellow-2);
+		}
 	}
-	
+
 	/* Styles inline code blocks in markdown */
 	.cm-inline-code,
-	:not(pre)>code {
+	:not(pre) > code {
 		color: var(--drx-inline-code-color);
 		font-weight: 500;
 		background-color: var(--drx-inline-code-bg);
@@ -620,20 +636,20 @@ h1[align="center"],
 }
 
 /* Styles the vault selection area at the bottom-left */
-.workspace-sidedock-vault-profile {
-	width: 94% !important;
+body .workspace-sidedock-vault-profile {
+	width: 95% !important;
 	margin: 10px;
 	border: none;
 	border-radius: var(--drx-border-radius-outer);
 }
 
 /* Styles the status bar at the bottom-right */
-.status-bar {
+body .status-bar {
 	border-radius: var(--drx-border-radius-inner) 0px 0px 0px;
 	border-top: 3px solid;
 	border-left: 3px solid;
 	border-color: var(--drx-color-base);
-	background-color: var(--drx-color-base) !important;
+	background-color: var(--drx-color-base);
 }
 
 /* Prevents layout issues when the writing panel is too small */
@@ -682,7 +698,7 @@ body:not(.table-width-obsidian-default) :is(.markdown-rendered, .markdown-source
 }
 
 /* Properties (metadata) panel styling */
-.metadata-container {
+body .workspace-leaf-content .metadata-container {
 	background-color: var(--metadata-background);
 	border-radius: var(--metadata-border-radius);
 	padding: 1.25rem 1.5rem;
@@ -690,30 +706,30 @@ body:not(.table-width-obsidian-default) :is(.markdown-rendered, .markdown-source
 }
 
 /* Make inner fields transparent and clean (excluding checkboxes) */
-.metadata-properties {
+body .workspace-leaf-content .metadata-properties {
 	background: transparent;
 	border: none;
 }
 
-.metadata-container .metadata-property,
-.metadata-container .metadata-property-key,
-.metadata-container .metadata-property-value,
-.metadata-container input:not([type="checkbox"]),
-.metadata-container textarea,
-.metadata-container select,
-.metadata-container .multi-select-container {
+body .workspace-leaf-content .metadata-container .metadata-property,
+body .workspace-leaf-content .metadata-container .metadata-property-key,
+body .workspace-leaf-content .metadata-container .metadata-property-value,
+body .workspace-leaf-content .metadata-container input:not([type="checkbox"]),
+body .workspace-leaf-content .metadata-container textarea,
+body .workspace-leaf-content .metadata-container select,
+body .workspace-leaf-content .metadata-container .multi-select-container {
 	background-color: transparent;
 	border: none;
 	box-shadow: none;
 }
 
-.metadata-property-key {
+body .workspace-leaf-content .metadata-property-key {
 	font-weight: 500;
 	color: var(--drx-color-deactivate);
 }
 
 /* "Add Property" button styling */
-.metadata-add-button {
+body .workspace-leaf-content .metadata-add-button {
 	background-color: color-mix(in srgb, var(--drx-color-accent) 10%, transparent);
 	color: var(--drx-color-accent);
 	border: 1px solid color-mix(in srgb, var(--drx-color-accent) 20%, transparent);
@@ -724,42 +740,42 @@ body:not(.table-width-obsidian-default) :is(.markdown-rendered, .markdown-source
 	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-.metadata-add-button:hover {
+body .workspace-leaf-content .metadata-add-button:hover {
 	background-color: var(--drx-color-accent);
 	color: var(--drx-color-base);
 	border-color: var(--drx-color-accent);
 }
 
 /* Rotating metadata tag pill colors */
-.metadata-container .multi-select-pill:nth-child(5n+1) {
+body .workspace-leaf-content .metadata-container .multi-select-pill:nth-child(5n+1) {
 	background-color: color-mix(in srgb, var(--drx-color-yellow-2) 15%, transparent);
 	color: var(--drx-color-yellow-2);
 	border: 1px solid color-mix(in srgb, var(--drx-color-yellow-2) 30%, transparent);
 	padding: 0.25em 0.75em;
 }
 
-.metadata-container .multi-select-pill:nth-child(5n+2) {
+body .workspace-leaf-content .metadata-container .multi-select-pill:nth-child(5n+2) {
 	background-color: color-mix(in srgb, var(--drx-color-pink-2) 15%, transparent);
 	color: var(--drx-color-pink-2);
 	border: 1px solid color-mix(in srgb, var(--drx-color-pink-2) 30%, transparent);
 	padding: 0.25em 0.75em;
 }
 
-.metadata-container .multi-select-pill:nth-child(5n+3) {
+body .workspace-leaf-content .metadata-container .multi-select-pill:nth-child(5n+3) {
 	background-color: color-mix(in srgb, var(--drx-color-cyan-2) 15%, transparent);
 	color: var(--drx-color-cyan-2);
 	border: 1px solid color-mix(in srgb, var(--drx-color-cyan-2) 30%, transparent);
 	padding: 0.25em 0.75em;
 }
 
-.metadata-container .multi-select-pill:nth-child(5n+4) {
+body .workspace-leaf-content .metadata-container .multi-select-pill:nth-child(5n+4) {
 	background-color: color-mix(in srgb, var(--drx-color-green-2) 15%, transparent);
 	color: var(--drx-color-green-2);
 	border: 1px solid color-mix(in srgb, var(--drx-color-green-2) 30%, transparent);
 	padding: 0.25em 0.75em;
 }
 
-.metadata-container .multi-select-pill:nth-child(5n+5) {
+body .workspace-leaf-content .metadata-container .multi-select-pill:nth-child(5n+5) {
 	background-color: color-mix(in srgb, var(--drx-color-orange-2) 15%, transparent);
 	color: var(--drx-color-orange-2);
 	border: 1px solid color-mix(in srgb, var(--drx-color-orange-2) 30%, transparent);
@@ -767,33 +783,33 @@ body:not(.table-width-obsidian-default) :is(.markdown-rendered, .markdown-source
 }
 
 /* Dropdowns and comboboxes styling */
-button:not(.clickable-icon),
-select,
-.combobox-button,
-.dropdown {
-	border-radius: var(--drx-border-radius-inner) !important;
-	border: 1px solid var(--drx-button-border) !important;
-	box-shadow: var(--drx-button-shadow) !important;
-	transition: all 0.2s ease !important;
+body button:not(.clickable-icon),
+body select,
+body .combobox-button,
+body .dropdown {
+	border-radius: var(--drx-border-radius-inner);
+	border: 1px solid var(--drx-button-border);
+	box-shadow: var(--drx-button-shadow);
+	transition: all 0.2s ease;
 }
 
-button:not(.clickable-icon):hover {
-	background-color: var(--drx-color-accent) !important;
-	color: var(--drx-color-base) !important;
-	border-color: var(--drx-color-accent) !important;
-	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+body button:not(.clickable-icon):not(.mod-cta):hover {
+	background-color: var(--drx-color-accent);
+	color: var(--drx-color-base);
+	border-color: var(--drx-color-accent);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 	cursor: pointer;
 }
 
-button.mod-cta {
-	background-color: var(--drx-color-accent) !important;
-	color: var(--drx-color-base) !important;
-	border-color: var(--drx-color-accent) !important;
+body button.mod-cta:not(.clickable-icon) {
+	background-color: var(--drx-color-accent);
+	color: var(--drx-color-base);
+	border-color: var(--drx-color-accent);
 }
 
-button.mod-cta:hover {
-	background-color: var(--drx-color-important) !important;
-	border-color: var(--drx-color-important) !important;
+body button.mod-cta:not(.clickable-icon):hover {
+	background-color: var(--drx-color-important);
+	border-color: var(--drx-color-important);
 }
 
 /* Kanban plugin global fixes */
@@ -837,7 +853,7 @@ button.mod-cta:hover {
 	margin-bottom: 0.5em;
 }
 
-.markdown-source-view.mod-cm6 .cm-contentContainer>.cm-content .cm-line.HyperMD-task-line {
+.markdown-source-view.mod-cm6 .cm-contentContainer > .cm-content .cm-line.HyperMD-task-line {
 	padding-top: 0.25em;
 	padding-bottom: 0.25em;
 }
@@ -873,19 +889,19 @@ img[alt*="center"] {
 }
 
 /* Force Excalidraw embeds to occupy 100% of the container width */
-.excalidraw-svg,
-.excalidraw-embedded-svg,
-.internal-embed[src*=".excalidraw"] img,
-.internal-embed[src*=".excalidraw"] svg {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
+body .workspace-leaf-content .excalidraw-svg,
+body .workspace-leaf-content .excalidraw-embedded-svg,
+body .workspace-leaf-content .internal-embed[src*=".excalidraw"] img,
+body .workspace-leaf-content .internal-embed[src*=".excalidraw"] svg {
+	width: 100%;
+	max-width: 100%;
+	height: auto;
 }
 
 /* Center containers and Mermaid charts horizontally */
-.mermaid {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  width: 100% !important;
+body .workspace-leaf-content .mermaid {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
 }
