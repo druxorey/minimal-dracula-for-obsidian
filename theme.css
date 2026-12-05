@@ -72,7 +72,6 @@ body {
 	--callout-question: var(--drx-color-callout-orange);
 	--callout-warning: var(--drx-color-callout-orange);
 
-	/* Properties (metadata) variables */
 	--metadata-background: var(--drx-color-base);
 	--metadata-border-width: 1px;
 	--metadata-border-radius: var(--drx-border-radius-outer);
@@ -129,17 +128,15 @@ body.theme-dark {
 
 	--bold-color: inherit;
 	--text-selection: color-mix(in srgb, var(--drx-color-accent), transparent 70%);
-	--mono-rgb-100: 127, 140, 187 !important;
 
 	--color-base-00: var(--drx-color-base);
 	--color-base-10: var(--drx-color-base);
 	--color-base-20: var(--drx-color-base);
 	--color-base-25: var(--drx-color-base);
 	--color-base-30: var(--drx-color-base);
-	--color-base-35: var(--drx-color-overlay);
+	--color-base-35: var(--drx-color-highlight);
 	--color-base-40: var(--drx-color-overlay);
 	--color-base-50: var(--drx-color-deactivate);
-	--color-base-60: red;
 	--color-base-70: var(--drx-color-subtext);
 	--color-base-100: var(--drx-color-text);
 
@@ -249,36 +246,37 @@ body.theme-dark {
 	}
 
 	.workspace-tab-header-container .workspace-tab-header.is-active {
-		background-color: var(--drx-color-surface) !important;
+		background-color: var(--drx-color-surface);
 	}
 
 	/* Callouts styling */
 	.callout {
-		border-radius: var(--drx-border-radius-inner) !important;
-		border: 1px solid color-mix(in srgb, rgb(var(--callout-color)), white 20%) !important;
-		background-color: rgba(var(--callout-color), 0.1) !important;
-		--bold-color: color-mix(in srgb, rgb(var(--callout-color)), white 35%) !important;
+		border-radius: var(--drx-border-radius-inner);
+		border: 1px solid color-mix(in srgb, rgb(var(--callout-color)), white 20%);
+		background-color: rgba(var(--callout-color), 0.1);
 		overflow: hidden;
 		background-clip: padding-box;
+
+		--bold-color: color-mix(in srgb, rgb(var(--callout-color)), white 35%);
 	}
 
 	.callout-title {
 		font-weight: 500;
-		color: color-mix(in srgb, rgb(var(--callout-color)), white 35%) !important;
+		color: color-mix(in srgb, rgb(var(--callout-color)), white 35%);
 	}
 
 	.callout-icon {
-		color: color-mix(in srgb, rgb(var(--callout-color)), white 35%) !important;
+		color: color-mix(in srgb, rgb(var(--callout-color)), white 35%);
 	}
 
 	.callout a {
 		font-weight: 500;
-		color: color-mix(in srgb, rgb(var(--callout-color)), white 35%) !important;
+		color: color-mix(in srgb, rgb(var(--callout-color)), white 35%);
 	}
 
 	.callout[data-callout="todo"] {
-		background: var(--drx-color-red-2) !important;
-		a { color: var(--drx-color-text) !important; }
+		background: var(--drx-color-red-2);
+		a { color: var(--drx-color-text); }
 	}
 }
 
@@ -340,10 +338,9 @@ body.theme-light {
 	--color-base-20: var(--drx-color-base);
 	--color-base-25: var(--drx-color-base);
 	--color-base-30: var(--drx-color-base);
-	--color-base-35: var(--drx-color-overlay);
+	--color-base-35: var(--drx-color-highlight);
 	--color-base-40: var(--drx-color-overlay);
 	--color-base-50: var(--drx-color-deactivate);
-	--color-base-60: red;
 	--color-base-70: var(--drx-color-subtext);
 	--color-base-100: var(--drx-color-text);
 
@@ -376,7 +373,7 @@ body.theme-light {
 
 	/* Vault selection panel */
 	.workspace-sidedock-vault-profile {
-		background-color: var(--drx-color-surface) !important;
+		background-color: var(--drx-color-surface);
 	}
 
 	/* Workspace panels */
@@ -451,22 +448,22 @@ body.theme-light {
 	}
 
 	.workspace-tab-header-container .workspace-tab-header.is-active {
-		background-color: var(--drx-color-surface) !important;
+		background-color: var(--drx-color-surface);
 	}
 
 	/* Callouts styling */
 	.callout {
-		border-radius: var(--drx-border-radius-inner) !important;
-		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+		border-radius: var(--drx-border-radius-inner);
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
 		padding: 0px;
-		background-color: color-mix(in srgb, var(--drx-color-comment) 25%, transparent) !important;
+		background-color: color-mix(in srgb, var(--drx-color-comment) 25%, transparent);
 		overflow: hidden;
 		background-clip: padding-box;
 	}
 
 	.callout:hover {
-		border-radius: var(--drx-border-radius-inner) !important;
-		box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06) !important;
+		border-radius: var(--drx-border-radius-inner);
+		border: none;
 	}
 
 	.callout-title {
@@ -476,7 +473,7 @@ body.theme-light {
 	}
 
 	.callout-content {
-		background: var(--drx-color-base) !important;
+		background: var(--drx-color-base);
 		padding: 1rem;
 		box-shadow: inset 0 -0.25rem 0.25rem #CECCC066;
 	}
@@ -493,103 +490,87 @@ body.theme-light {
 
 
 	.callout[data-callout="todo"] {
-		background: var(--drx-color-red-2) !important;
-		color: white !important;
+		background: var(--drx-color-red-2);
+		color: white;
 
 		.callout-content {
 			padding: 0rem 1rem;
-			box-shadow: inset 0 -0.25rem 0.25rem var(--drx-color-red-3);
-			background: var(--drx-color-red-2) !important;
+			background: var(--drx-color-red-2);
 		}
 
 		.callout-title {
 			padding: 1rem 1rem 0rem 1rem;
 		}
 
-		a { color: white !important; }
+		a { color: white; }
 	}
 
 	.callout[data-callout="important"],
 	.callout[data-callout="example"] {
-		background: var(--drx-color-pink-2) !important;
-		--bold-color: var(--drx-color-pink-2);
+		background: var(--drx-color-pink-2);
 		--drx-inline-code-color: var(--drx-color-pink-2);
-		a { color: var(--drx-color-pink-2) !important; }
+		a { color: var(--drx-color-pink-2); }
 	}
 
 	.callout[data-callout="summary"],
 	.callout[data-callout="tldr"],
 	.callout[data-callout="tip"] {
-		background: var(--drx-color-blue-2) !important;
-		--bold-color: var(--drx-color-blue-2);
+		background: var(--drx-color-blue-2);
 		--drx-inline-code-color: var(--drx-color-blue-2);
-		a { color: var(--drx-color-blue-2) !important; }
+		a { color: var(--drx-color-blue-2); }
 	}
 
 	.callout[data-callout="bug"],
 	.callout[data-callout="error"],
 	.callout[data-callout="fail"] {
-		background: var(--drx-color-red-2) !important;
-		--bold-color: var(--drx-color-red-2);
+		background: var(--drx-color-red-2);
 		--drx-inline-code-color: var(--drx-color-red-2);
-		a { color: var(--drx-color-red-2) !important; }
+		a { color: var(--drx-color-red-2); }
 	}
 
 	.callout[data-callout="quote"] {
-		background: var(--drx-color-purple-2) !important;
-		--bold-color: var(--drx-color-purple-2);
+		background: var(--drx-color-purple-2);
 		--drx-inline-code-color: var(--drx-color-purple-2);
-		a { color: var(--drx-color-purple-2) !important; }
+		a { color: var(--drx-color-purple-2); }
 	}
 
 	.callout[data-callout="success"] {
-		background: var(--drx-color-green-2) !important;
-		--bold-color: var(--drx-color-green-2);
+		background: var(--drx-color-green-2);
 		--drx-inline-code-color: var(--drx-color-green-2);
-		a { color: var(--drx-color-green-2) !important; }
+		a { color: var(--drx-color-green-2); }
 	}
 
 	.callout[data-callout="question"],
 	.callout[data-callout="warning"] {
-		background: var(--drx-color-yellow-2) !important;
-		--bold-color: var(--drx-color-yellow-2);
+		background: var(--drx-color-yellow-2);
 		--drx-inline-code-color: var(--drx-color-yellow-2);
-		a { color: var(--drx-color-yellow-2) !important; }
+		a { color: var(--drx-color-yellow-2); }
 	}
 	
 	/* Styles inline code blocks in markdown */
 	.cm-inline-code,
 	:not(pre)>code {
-		color: var(--drx-inline-code-color) !important;
+		color: var(--drx-inline-code-color);
 		font-weight: 500;
-		background-color: var(--drx-inline-code-bg) !important;
+		background-color: var(--drx-inline-code-bg);
 	}
 }
 
 /* ========================== GENERAL STYLING ======================== */
 
-/* Fenced code block rounding (affects both light and dark themes) */
+/* Fenced code block rounding */
 .markdown-rendered pre {
-	border-radius: var(--drx-border-radius-inner) !important;
+	border-radius: var(--drx-border-radius-inner);
 }
 
 .cm-s-obsidian div.HyperMD-codeblock-begin-bg {
-	border-top-left-radius: var(--drx-border-radius-inner) !important;
-	border-top-right-radius: var(--drx-border-radius-inner) !important;
+	border-top-left-radius: var(--drx-border-radius-inner);
+	border-top-right-radius: var(--drx-border-radius-inner);
 }
 
 .cm-s-obsidian div.HyperMD-codeblock-end-bg {
-	border-bottom-left-radius: var(--drx-border-radius-inner) !important;
-	border-bottom-right-radius: var(--drx-border-radius-inner) !important;
-}
-
-/* General link styling */
-a {
-	color: var(--drx-color-accent) !important;
-}
-
-a:hover {
-	color: var(--drx-color-important) !important;
+	border-bottom-left-radius: var(--drx-border-radius-inner);
+	border-bottom-right-radius: var(--drx-border-radius-inner);
 }
 
 /* Explicit H1 font size for centered title (Document Title) */
@@ -597,8 +578,8 @@ h1[align="center"],
 .markdown-rendered h1[align="center"] {
 	font-size: 2.4em;
 	font-weight: 800;
-	margin-top: 1em !important;
-	margin-bottom: 1.5em !important;
+	margin-top: 1em;
+	margin-bottom: 1.5em;
 	line-height: 1.2;
 	text-align: center;
 }
@@ -617,25 +598,25 @@ h1[align="center"],
 .HyperMD-header-1,
 .HyperMD-header-2,
 .HyperMD-header-3 {
-	margin-top: 1.8em !important;
-	margin-bottom: 0.5em !important;
+	margin-top: 1.8em;
+	margin-bottom: 0.5em;
 }
 
 /* Styles header 1 in markdown with an underline (Live Preview & Reading Mode) */
 .HyperMD-header-1,
 .markdown-rendered h1:not([align="center"]) {
 	border-bottom: 1.5px solid var(--hr-color);
-	padding-bottom: 0.25em !important;
+	padding-bottom: 0.25em;
 }
 
 /* Custom styling for horizontal rules (---) */
 .markdown-rendered hr,
 .hr.cm-line hr,
 .cm-hr {
-	width: 30% !important;
-	margin: 3.5rem auto !important;
-	border: none !important;
-	border-top: var(--hr-thickness) solid var(--hr-color) !important;
+	width: 30%;
+	margin: 3.5rem auto;
+	border: none;
+	border-top: var(--hr-thickness) solid var(--hr-color);
 	opacity: 0.6;
 }
 
@@ -697,29 +678,30 @@ body .workspace {
 /* Table width adjustments */
 body:not(.table-width-obsidian-default) .markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper,
 body:not(.table-width-obsidian-default) :is(.markdown-rendered, .markdown-source-view.mod-cm6.is-live-preview) table {
-	width: 100% !important;
+	width: 100%;
 }
 
 /* Custom wide table styling */
-.table-width-customized .markdown-source-view.mod-cm6.is-live-preview .cm-content>.cm-table-widget,
-.table-width-customized .markdown-rendered .markdown-preview-sizer>div:has(>table) {
+.table-width-customized .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-table-widget,
+.table-width-customized .markdown-rendered .markdown-preview-sizer > div > table {
 	overflow: auto;
-	width: 200rem !important;
-	margin-left: (calc(200rem - 100%) / -2) !important;
+	width: 200rem;
+	max-width: none;
+	margin-left: calc((200rem - 100%) / -2);
 }
 
 /* Properties (metadata) panel styling */
 .metadata-container {
-	background-color: var(--metadata-background) !important;
-	border-radius: var(--metadata-border-radius) !important;
-	padding: 1.25rem 1.5rem !important;
-	margin-bottom: 2rem !important;
+	background-color: var(--metadata-background);
+	border-radius: var(--metadata-border-radius);
+	padding: 1.25rem 1.5rem;
+	margin-bottom: 2rem;
 }
 
-/* Make inner fields transparent and clean */
+/* Make inner fields transparent and clean (excluding checkboxes) */
 .metadata-properties {
-	background: transparent !important;
-	border: none !important;
+	background: transparent;
+	border: none;
 }
 
 .metadata-container .metadata-property,
@@ -729,63 +711,68 @@ body:not(.table-width-obsidian-default) :is(.markdown-rendered, .markdown-source
 .metadata-container textarea,
 .metadata-container select,
 .metadata-container .multi-select-container {
-	background-color: transparent !important;
-	border: none !important;
-	box-shadow: none !important;
+	background-color: transparent;
+	border: none;
+	box-shadow: none;
 }
 
 .metadata-property-key {
-	font-weight: 500 !important;
-	color: var(--drx-color-deactivate) !important;
+	font-weight: 500;
+	color: var(--drx-color-deactivate);
 }
 
 /* "Add Property" button styling */
 .metadata-add-button {
-	background-color: color-mix(in srgb, var(--drx-color-accent) 10%, transparent) !important;
-	color: var(--drx-color-accent) !important;
-	border: 1px solid color-mix(in srgb, var(--drx-color-accent) 20%, transparent) !important;
-	border-radius: 6px !important;
-	padding: 6px 12px !important;
-	font-weight: 500 !important;
-	transition: all 0.2s ease !important;
-	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+	background-color: color-mix(in srgb, var(--drx-color-accent) 10%, transparent);
+	color: var(--drx-color-accent);
+	border: 1px solid color-mix(in srgb, var(--drx-color-accent) 20%, transparent);
+	border-radius: 6px;
+	padding: 6px 12px;
+	font-weight: 500;
+	transition: all 0.2s ease;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
 .metadata-add-button:hover {
-	background-color: var(--drx-color-accent) !important;
-	color: var(--drx-color-base) !important;
-	border-color: var(--drx-color-accent) !important;
+	background-color: var(--drx-color-accent);
+	color: var(--drx-color-base);
+	border-color: var(--drx-color-accent);
 }
 
 /* Rotating metadata tag pill colors */
 .metadata-container .multi-select-pill:nth-child(5n+1) {
-	background-color: color-mix(in srgb, var(--drx-color-yellow-2) 15%, transparent) !important;
-	color: var(--drx-color-yellow-2) !important;
-	border: 1px solid color-mix(in srgb, var(--drx-color-yellow-2) 30%, transparent) !important;
+	background-color: color-mix(in srgb, var(--drx-color-yellow-2) 15%, transparent);
+	color: var(--drx-color-yellow-2);
+	border: 1px solid color-mix(in srgb, var(--drx-color-yellow-2) 30%, transparent);
+	padding: 0.25em 0.75em;
 }
 
 .metadata-container .multi-select-pill:nth-child(5n+2) {
-	background-color: color-mix(in srgb, var(--drx-color-pink-2) 15%, transparent) !important;
-	color: var(--drx-color-pink-2) !important;
-	border: 1px solid color-mix(in srgb, var(--drx-color-pink-2) 30%, transparent) !important;
+	background-color: color-mix(in srgb, var(--drx-color-pink-2) 15%, transparent);
+	color: var(--drx-color-pink-2);
+	border: 1px solid color-mix(in srgb, var(--drx-color-pink-2) 30%, transparent);
+	padding: 0.25em 0.75em;
 }
 
 .metadata-container .multi-select-pill:nth-child(5n+3) {
-	background-color: color-mix(in srgb, var(--drx-color-cyan-2) 15%, transparent) !important;
-	color: var(--drx-color-cyan-2) !important;
-	border: 1px solid color-mix(in srgb, var(--drx-color-cyan-2) 30%, transparent) !important;
+	background-color: color-mix(in srgb, var(--drx-color-cyan-2) 15%, transparent);
+	color: var(--drx-color-cyan-2);
+	border: 1px solid color-mix(in srgb, var(--drx-color-cyan-2) 30%, transparent);
+	padding: 0.25em 0.75em;
 }
 
 .metadata-container .multi-select-pill:nth-child(5n+4) {
-	background-color: color-mix(in srgb, var(--drx-color-green-2) 15%, transparent) !important;
-	color: var(--drx-color-green-2) !important;
-	border: 1px solid color-mix(in srgb, var(--drx-color-green-2) 30%, transparent) !important;
+	background-color: color-mix(in srgb, var(--drx-color-green-2) 15%, transparent);
+	color: var(--drx-color-green-2);
+	border: 1px solid color-mix(in srgb, var(--drx-color-green-2) 30%, transparent);
+	padding: 0.25em 0.75em;
 }
 
 .metadata-container .multi-select-pill:nth-child(5n+5) {
-	background-color: color-mix(in srgb, var(--drx-color-orange-2) 15%, transparent) !important;
-	color: var(--drx-color-orange-2) !important;
-	border: 1px solid color-mix(in srgb, var(--drx-color-orange-2) 30%, transparent) !important;
+	background-color: color-mix(in srgb, var(--drx-color-orange-2) 15%, transparent);
+	color: var(--drx-color-orange-2);
+	border: 1px solid color-mix(in srgb, var(--drx-color-orange-2) 30%, transparent);
+	padding: 0.25em 0.75em;
 }
 
 /* Dropdowns and comboboxes styling */
@@ -856,12 +843,12 @@ button.mod-cta:hover {
 
 /* Checklist spacing adjustments */
 .markdown-rendered .task-list-item {
-	margin-bottom: 0.5em !important;
+	margin-bottom: 0.5em;
 }
 
 .markdown-source-view.mod-cm6 .cm-contentContainer>.cm-content .cm-line.HyperMD-task-line {
-	padding-top: 0.25em !important;
-	padding-bottom: 0.25em !important;
+	padding-top: 0.25em;
+	padding-bottom: 0.25em;
 }
 
 /* ======================== IMAGES AND MEDIA ========================= */
