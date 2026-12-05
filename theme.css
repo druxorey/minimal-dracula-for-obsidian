@@ -475,7 +475,6 @@ body.theme-light {
 	.callout-content {
 		background: var(--drx-color-base);
 		padding: 1rem;
-		box-shadow: inset 0 -0.25rem 0.25rem #CECCC066;
 	}
 
 	.callout a {
@@ -654,14 +653,6 @@ h1[align="center"],
 	box-shadow: none;
 }
 
-/* Justifies text in reading mode with hyphenation support */
-.markdown-preview-view p {
-	text-align: justify;
-	text-justify: inter-word;
-	hyphens: auto;
-	-webkit-hyphens: auto;
-}
-
 /* Adds a border to the entire application */
 body .workspace {
 	position: relative;
@@ -707,7 +698,7 @@ body:not(.table-width-obsidian-default) :is(.markdown-rendered, .markdown-source
 .metadata-container .metadata-property,
 .metadata-container .metadata-property-key,
 .metadata-container .metadata-property-value,
-.metadata-container input,
+.metadata-container input:not([type="checkbox"]),
 .metadata-container textarea,
 .metadata-container select,
 .metadata-container .multi-select-container {
@@ -879,4 +870,22 @@ img[alt*="center"] {
 	margin-bottom: 4px;
 	margin-top: 4px;
 	max-height: 400px;
+}
+
+/* Force Excalidraw embeds to occupy 100% of the container width */
+.excalidraw-svg,
+.excalidraw-embedded-svg,
+.internal-embed[src*=".excalidraw"] img,
+.internal-embed[src*=".excalidraw"] svg {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+/* Center containers and Mermaid charts horizontally */
+.mermaid {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
 }
